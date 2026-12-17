@@ -4,7 +4,29 @@
 
 Virasat AI turns videos of family members cooking into structured, evidence-backed recipes, by aligning what they say with what they do.
 
-**Current state: Phase 8 of 9.** Upload a short cooking video and the backend extracts audio and frames with FFmpeg, OpenCV and PySceneDetect. With AWS switched on, it transcribes the speech with Amazon Transcribe, aligns the words with the frames, writes a recipe with a Strands agent on Amazon Bedrock, and goes back to every "thoda sa", "itna" and "jab aisa ho jaye" to work out from the video what the cook meant (the Andaaz Engine). You can then cook from it, ask it questions and compare a photo of your pan with theirs. It runs locally with no account, or hosted with Cognito, DynamoDB and S3. **The AWS integrations have only been tested against local stand-ins; nothing has been run against a real AWS account.** See [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+## For judges
+
+**What it is.** In many Indian homes recipes are never written down. Dadi says "thoda sa namak" and "itna doodh", and when she is gone the recipe goes with her. Andaaz Se is a web app that turns a video of her cooking into a recipe, matching what she says to what her hands are doing, and it never invents an amount she didn't say.
+
+**Where AWS is used.** Every AI step after speech-to-text is an [AWS Strands Agents](https://strandsagents.com) agent: describing the frames, writing the recipe, interpreting phrases like "thoda sa", answering questions while you cook, and comparing a photo of your pan. See [backend/app/ai/agents.py](backend/app/ai/agents.py). The agents run on Amazon Bedrock (`APP_MODE=aws`) or, so students can run it at no cost, on Google Gemini's free tier (`APP_MODE=free`).
+
+**What has been tested.** The free mode has been run end to end with real Whisper and Gemini on a short English test video. The Bedrock, Transcribe and other AWS cloud integrations are tested against local stand-ins and have not been run on a real AWS account.
+
+### Try it in 5 minutes
+
+You need [Node.js 20.9+](https://nodejs.org) and [Python 3.12](https://python.org).
+
+1. `git clone https://github.com/Komal12kumari/andaaz-se.git`
+2. **To look around with sample recipes, no key needed:** double-click `start.bat` (Windows). The app opens at http://localhost:3000.
+3. **To make a recipe from your own video:** get a free key at https://aistudio.google.com/apikey, create a file named `.env` in the project folder with the lines below, run `start.bat`, and upload a short MP4 of someone talking while they cook at http://localhost:3000/upload.
+
+   ```
+   APP_MODE=free
+   GEMINI_API_KEY=your key
+   GEMINI_MODEL_ID=gemini-3.5-flash-lite
+   ```
+
+The speech model (about 500 MB) downloads on the first video. More detail in [docs/FREE_SETUP.md](docs/FREE_SETUP.md). On macOS or Linux, use the manual commands under "Run locally".
 
 ## Requirements
 
