@@ -89,3 +89,54 @@
     }
   }
 }
+
+/* Landing page */
+.hero-glow {
+  background:
+    radial-gradient(60rem 32rem at 82% 30%, rgb(198 93 59 / 0.42), transparent 70%),
+    radial-gradient(40rem 26rem at 8% 100%, rgb(233 162 59 / 0.2), transparent 70%),
+    linear-gradient(135deg, #3b1717, #702e2e 55%, #4a1d1d);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter > * {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-enter > :nth-child(2) { animation-delay: 0.1s; }
+  .hero-enter > :nth-child(3) { animation-delay: 0.2s; }
+  .hero-enter > :nth-child(4) { animation-delay: 0.3s; }
+  .hero-enter > :nth-child(5) { animation-delay: 0.4s; }
+  .float-card {
+    animation: float 6s ease-in-out infinite;
+  }
+  .festive-light {
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+  .marquee {
+    animation: marquee 38s linear infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+.festive-light {
+  box-shadow: 0 0 12px 4px rgb(233 162 59 / 0.55);
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 26px; }
+}
+@keyframes float {
+  50% { translate: 0 -12px; }
+}
+@keyframes twinkle {
+  50% { opacity: 0.45; }
+}
+@keyframes marquee {
+  to { translate: -50% 0; }
+}

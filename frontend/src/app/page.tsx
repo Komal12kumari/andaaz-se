@@ -1,4 +1,5 @@
 import { ArrowRight, BookHeart, Ear, Eye, HelpCircle, ScanSearch, Sparkles, Video } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 
@@ -25,48 +26,98 @@ const engine = [
 
 const sampleId = "gajar-ka-halwa";
 
+const phrases = ["thoda sa", "andaaz se", "itna sa", "ek chutki", "ek mutthi", "jab rang aisa ho jaye", "jab tak khushboo aaye", "bas, ho gaya"];
+
+const lights = Array.from({ length: 14 }, (_, i) => i);
+
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
-          <div>
-            <p className={eyebrow}>Preserving generations of love, one recipe at a time</p>
-            <h1 className="mt-6 text-5xl leading-[1.08] text-maroon sm:text-6xl lg:text-7xl">
-              Some recipes were <em className="text-terracotta">never</em> written down.
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Turn your family’s cooking videos into recipes you can follow, preserve and pass on for generations.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/upload" className={cn(buttonVariants(), "h-12 rounded-full px-7 text-base")}>
-                Preserve a Recipe
-                <ArrowRight aria-hidden="true" />
-              </Link>
-              <Link href={`/recipes/${sampleId}`} className={cn(buttonVariants({ variant: "outline" }), "h-12 rounded-full bg-transparent px-7 text-base")}>
-                Explore a Sample Recipe
-              </Link>
-            </div>
+        <section className="hero-glow relative isolate overflow-hidden text-ivory">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 flex justify-between px-3">
+            {lights.map((i) => (
+              <span key={i} className={cn("flex flex-col items-center", i > 6 && "max-sm:hidden")}>
+                <span className="w-px bg-ivory/25" style={{ height: 14 + ((i * 7) % 4) * 9 }} />
+                <span className="festive-light size-2.5 rounded-full bg-turmeric" style={{ animationDelay: `${(i % 5) * 0.55}s` }} />
+              </span>
+            ))}
           </div>
-          <figure className="mx-auto w-full max-w-md">
-            <HeroArt className="h-auto w-full" />
-            <figcaption className="mt-4 text-center font-heading text-lg italic text-muted-foreground">
-              “Beta, namak? Andaaz se.”
-            </figcaption>
-          </figure>
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-20 lg:grid-cols-[1.08fr_.92fr] lg:pb-28 lg:pt-24">
+            <div className="hero-enter">
+              <p className="inline-flex items-center gap-2 rounded-full border border-turmeric/35 bg-white/5 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-turmeric">
+                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
+                Preserving generations of love, one recipe at a time
+              </p>
+              <h1 className="mt-7 text-5xl leading-[1.06] sm:text-6xl lg:text-7xl">
+                Some recipes were <em className="text-turmeric">never</em> written down.
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ivory/80">
+                Turn your family’s cooking videos into recipes you can follow, preserve and pass on for generations.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link href="/upload" className={cn(buttonVariants(), "h-13 rounded-full bg-turmeric px-8 text-base text-charcoal shadow-[0_8px_40px_-6px] shadow-turmeric/60 transition-transform hover:-translate-y-0.5 hover:bg-turmeric/90")}>
+                  Preserve a Recipe
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+                <Link href={`/recipes/${sampleId}`} className={cn(buttonVariants({ variant: "outline" }), "h-13 rounded-full border-ivory/35 bg-white/5 px-8 text-base text-ivory transition-transform hover:-translate-y-0.5 hover:bg-white/15 hover:text-ivory")}>
+                  Explore a Sample Recipe
+                </Link>
+              </div>
+              <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ivory/75">
+                <li className="flex items-center gap-2"><Ear className="size-4 text-turmeric" aria-hidden="true" /> Her exact words</li>
+                <li className="flex items-center gap-2"><Eye className="size-4 text-turmeric" aria-hidden="true" /> What her hands did</li>
+                <li className="flex items-center gap-2"><HelpCircle className="size-4 text-turmeric" aria-hidden="true" /> No invented amounts</li>
+              </ul>
+            </div>
+            <figure className="relative mx-auto w-full max-w-md">
+              <div aria-hidden="true" className="absolute inset-6 -z-10 rounded-full bg-turmeric/35 blur-3xl" />
+              <HeroArt className="h-auto w-full drop-shadow-2xl" />
+              <div className="float-card absolute -left-1 top-[18%] max-w-52 rounded-2xl rounded-br-sm bg-white p-4 text-charcoal shadow-2xl sm:-left-10">
+                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Dadi says</p>
+                <p lang="hi" className="mt-1 font-hindi text-lg text-maroon">“थोड़ा सा घी डाल दो”</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Add a little ghee</p>
+              </div>
+              <div className="float-card absolute -right-1 bottom-[20%] max-w-52 rounded-2xl rounded-tl-sm bg-charcoal p-4 text-ivory shadow-2xl ring-1 ring-turmeric/40 [animation-delay:-3s] sm:-right-8">
+                <p className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-turmeric">
+                  <ScanSearch className="size-3.5" aria-hidden="true" /> The video shows
+                </p>
+                <p className="mt-1 font-heading text-lg leading-snug">One heaped scoop, small steel spoon</p>
+                <p className="mt-1.5 text-[10px] text-ivory/60">Sample recipe · demo data</p>
+              </div>
+              <figcaption className="mt-5 text-center font-heading text-lg italic text-ivory/75">
+                “Beta, namak? Andaaz se.”
+              </figcaption>
+            </figure>
+          </div>
         </section>
+
+        <div aria-hidden="true" className="overflow-hidden bg-turmeric py-3.5 text-charcoal">
+          <div className="marquee flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center">
+                {phrases.map((phrase) => (
+                  <span key={phrase} className="flex items-center gap-8 pr-8 font-heading text-xl italic">
+                    {phrase}
+                    <Sparkles className="size-4" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         <section id="how-it-works" className="border-y bg-white">
           <div className="mx-auto max-w-6xl px-5 py-20">
             <p className={eyebrow}>How it works</p>
             <h2 className="mt-4 max-w-2xl text-4xl text-charcoal sm:text-5xl">From her kitchen to your cookbook</h2>
-            <ol className="mt-14 grid gap-12 md:grid-cols-3">
+            <ol className="mt-14 grid gap-6 md:grid-cols-3">
               {howItWorks.map(({ Icon, title, text }, i) => (
-                <li key={title} className="border-t border-maroon/25 pt-6">
+                <li key={title} className="reveal rounded-3xl border bg-ivory p-7 transition-[box-shadow,border-color] duration-300 hover:border-turmeric hover:shadow-xl hover:shadow-maroon/10">
                   <div className="flex items-center justify-between">
                     <span className="font-heading text-5xl text-turmeric">0{i + 1}</span>
-                    <Icon className="size-7 text-maroon" aria-hidden="true" />
+                    <span className="grid size-13 place-items-center rounded-2xl bg-maroon text-turmeric"><Icon className="size-6" aria-hidden="true" /></span>
                   </div>
                   <h3 className="mt-6 text-2xl text-charcoal">{title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
@@ -100,7 +151,7 @@ export default function HomePage() {
             </p>
             <dl className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-ivory/15 sm:grid-cols-2 lg:grid-cols-4">
               {engine.map(({ Icon, title, text }) => (
-                <div key={title} className="bg-maroon p-7">
+                <div key={title} className="bg-maroon p-7 transition-colors duration-300 hover:bg-[#843838]">
                   <dt>
                     <Icon className="size-6 text-turmeric" aria-hidden="true" />
                     <span className="mt-5 block font-heading text-2xl">{title}</span>
@@ -144,12 +195,14 @@ export default function HomePage() {
         </section>
 
         <section className="px-5 pb-20">
-          <div className="mx-auto max-w-6xl rounded-4xl bg-sand px-6 py-16 text-center sm:py-20">
-            <h2 className="text-4xl text-charcoal sm:text-5xl">Ask her to cook it one more time.</h2>
-            <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">
+          <div className="reveal relative isolate mx-auto max-w-6xl overflow-hidden rounded-4xl bg-charcoal px-6 py-20 text-center text-ivory sm:py-28">
+            <Image src="/photos/halwa.webp" alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="-z-20 object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/80 via-maroon/80 to-charcoal/90" />
+            <h2 className="text-4xl sm:text-6xl">Ask her to cook it one more time.</h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ivory/85">
               And this time, press record.
             </p>
-            <Link href="/upload" className={cn(buttonVariants(), "mt-8 h-12 rounded-full px-8 text-base")}>
+            <Link href="/upload" className={cn(buttonVariants(), "mt-9 h-13 rounded-full bg-turmeric px-9 text-base text-charcoal shadow-[0_8px_40px_-6px] shadow-turmeric/60 transition-transform hover:-translate-y-0.5 hover:bg-turmeric/90")}>
               Preserve a Recipe
             </Link>
           </div>
