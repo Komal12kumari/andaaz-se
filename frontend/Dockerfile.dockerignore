@@ -1,0 +1,11 @@
+# Allowlist: only what the build needs is sent to the builder. Keeps .env files and test output out.
+*
+!frontend
+frontend/node_modules
+frontend/.next
+frontend/e2e
+frontend/test-results
+frontend/playwright-report
+frontend/.env
+frontend/.env.*
+frontend/*.tsbuildinfo

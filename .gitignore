@@ -1,0 +1,36 @@
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node / next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# family media must never be committed
+*.mp4
+*.mov
+*.webm
+*.wav
+local-storage/
+.data/
+.data-e2e/
+.data-e2e-aws/
+.data-e2e-accounts/
+
+# os
+.DS_Store
+Thumbs.db
+
+# scratch space for test.bat
+.test-tmp/

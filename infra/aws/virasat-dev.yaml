@@ -1,0 +1,118 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Virasat AI, local development against AWS. Creates a private S3 bucket used only as short-term staging
+  for Amazon Transcribe, and a least-privilege IAM managed policy for the backend. Creates no users,
+  access keys or compute. See docs/AWS_SETUP.md.
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique name for the staging bucket, e.g. virasat-dev-yourname-2026
+    AllowedPattern: "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"
+  BedrockModelId:
+    Type: String
+    Default: anthropic.claude-haiku-5-5
+    Description: The foundation model ID, without any region prefix.
+  BedrockInferenceProfileId:
+    Type: String
+    Default: in.anthropic.claude-haiku-5-5
+    Description: The inference profile ID the app will call. This is the value of BEDROCK_MODEL_ID in .env.
+
+Resources:
+  StagingBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          # The app deletes audio and transcripts itself. This catches anything left by a crash.
+          - Id: expire-staged-files
+            Status: Enabled
+            ExpirationInDays: 1
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  StagingBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref StagingBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt StagingBucket.Arn
+              - !Sub "${StagingBucket.Arn}/*"
+            Condition:
+              Bool:
+                "aws:SecureTransport": "false"
+
+  BackendPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Least-privilege access for the Virasat AI backend
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: StageAudioAndTranscripts
+            Effect: Allow
+            Action:
+              - s3:PutObject
+              - s3:GetObject
+              - s3:DeleteObject
+            Resource: !Sub "${StagingBucket.Arn}/virasat-transcribe/*"
+          - Sid: TranscribeOutputAccessCheck
+            Effect: Allow
+            Action:
+              - s3:PutObject
+              - s3:DeleteObject
+            Resource: !Sub "${StagingBucket.Arn}/.write_access_check_file.temp"
+          - Sid: TranscriptionJobs
+            Effect: Allow
+            Action:
+              - transcribe:StartTranscriptionJob
+              - transcribe:GetTranscriptionJob
+              - transcribe:DeleteTranscriptionJob
+            Resource: !Sub "arn:${AWS::Partition}:transcribe:${AWS::Region}:${AWS::AccountId}:transcription-job/virasat-*"
+          - Sid: InvokeInferenceProfile
+            Effect: Allow
+            Action: bedrock:InvokeModel
+            Resource: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockInferenceProfileId}"
+          - Sid: InvokeModelOnlyThroughThatProfile
+            Effect: Allow
+            Action: bedrock:InvokeModel
+            # Any region: a geographic or global profile decides where the request is served.
+            Resource: !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/${BedrockModelId}"
+            Condition:
+              ArnEquals:
+                "bedrock:InferenceProfileArn": !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockInferenceProfileId}"
+
+Outputs:
+  EnvFile:
+    Description: Put these lines in the .env file at the root of the project
+    Value: !Sub |
+      APP_MODE=aws
+      AWS_PROFILE=virasat
+      AWS_REGION=${AWS::Region}
+      S3_MEDIA_BUCKET=${StagingBucket}
+      BEDROCK_MODEL_ID=${BedrockInferenceProfileId}
+  PolicyArn:
+    Description: Attach this policy to the IAM user or role the backend runs as
+    Value: !Ref BackendPolicy

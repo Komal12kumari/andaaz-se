@@ -1,0 +1,42 @@
+{
+  "halwa": {
+    "src": "/photos/halwa.webp",
+    "title": "gajar halwa",
+    "creator": "balusss",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/56766281@N00/29224171658"
+  },
+  "saag": {
+    "src": "/photos/saag.webp",
+    "title": "Sarson Ka Saag",
+    "creator": "ravimadhuscooking",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/153337965@N04/38130712184"
+  },
+  "roti": {
+    "src": "/photos/roti.webp",
+    "title": "Makki Ki Roti",
+    "creator": "ravimadhuscooking",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/153337965@N04/38863484764"
+  },
+  "moong": {
+    "src": "/photos/moong.webp",
+    "title": "Moong Dal Halwa Recipe By Sameer Goyal",
+    "creator": "Sameer Goyal Jaipur",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/104309165@N05/25030026351"
+  },
+  "chai": {
+    "src": "/photos/chai.webp",
+    "title": "Traditional Masala Chai",
+    "creator": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/14519574541"
+  }
+}

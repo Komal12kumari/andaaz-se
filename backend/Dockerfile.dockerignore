@@ -1,0 +1,6 @@
+# Allowlist: only what the image copies is sent to the builder. Keeps .env and family media out.
+*
+!backend/requirements.txt
+!backend/app
+!sample-data
+**/__pycache__

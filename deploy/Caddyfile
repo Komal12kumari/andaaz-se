@@ -1,0 +1,31 @@
+{
+	admin off
+	servers {
+		# Lets the backend refuse an oversized request before the client has finished sending it.
+		enable_full_duplex
+	}
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
+		-Server
+		-X-Powered-By
+	}
+
+	# Body size limits are enforced by the backend (backend/app/api/limits.py).
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

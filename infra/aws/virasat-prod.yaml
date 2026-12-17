@@ -1,0 +1,381 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Virasat AI, hosted. THIS CREATES PAID RESOURCES: one EC2 instance, a public IPv4 address, a disk, an S3 bucket,
+  a DynamoDB table and a Cognito user pool. Read docs/DEPLOY.md, including the cost section, before applying it.
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique name for the private media bucket, e.g. virasat-media-yourname-2026
+    AllowedPattern: "^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$"
+  SiteDomain:
+    Type: String
+    Default: ""
+    Description: >
+      The domain people will visit, e.g. virasat.example.com. Leave empty to use a free sslip.io name
+      built from the server's IP address.
+  AlertEmail:
+    Type: String
+    Description: Where to send an email when the month's AWS bill approaches the budget below.
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+$"
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 40
+    MinValue: 5
+  AllowSignUp:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: "false: only people you add can sign in. true: anyone who finds the site can create an account."
+  BedrockModelId:
+    Type: String
+    Default: anthropic.claude-haiku-5-5
+    Description: The foundation model ID, without any region prefix.
+  BedrockInferenceProfileId:
+    Type: String
+    Default: in.anthropic.claude-haiku-5-5
+    Description: The inference profile ID the app will call, as enabled in your account and region.
+  InstanceType:
+    Type: String
+    Default: t3.small
+    AllowedValues: [t3.small, t3.medium]
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: A VPC with internet access. The default VPC is fine.
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: A public subnet in that VPC.
+  AmiId:
+    Type: AWS::EC2::Image::Id
+    Description: >
+      An Amazon Linux 2023 x86_64 image ID. A fixed ID on purpose: with a "latest" alias, a routine stack update
+      would replace the server and erase its disk whenever Amazon publishes a new image. docs/DEPLOY.md shows how to look it up.
+
+Conditions:
+  HasDomain: !Not [!Equals [!Ref SiteDomain, ""]]
+  InviteOnly: !Equals [!Ref AllowSignUp, "false"]
+
+Resources:
+  Address:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    # Family videos. Deleting the stack must not delete them.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      # No versioning on purpose: when a family deletes a video, it must actually be gone.
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - !If
+                - HasDomain
+                - !Sub "https://${SiteDomain}"
+                - !Join ["", ["https://", !Join ["-", !Split [".", !Ref Address]], ".sslip.io"]]
+            AllowedMethods: [GET, HEAD, PUT]
+            AllowedHeaders: [content-type, if-none-match, range]
+            MaxAge: 600
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-staged-audio-and-transcripts
+            Status: Enabled
+            Prefix: virasat-transcribe/
+            ExpirationInDays: 1
+          - Id: expire-code-uploads
+            Status: Enabled
+            Prefix: deploy/
+            ExpirationInDays: 7
+          - Id: abort-incomplete-uploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  MediaBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref MediaBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt MediaBucket.Arn
+              - !Sub "${MediaBucket.Arn}/*"
+            Condition:
+              Bool:
+                "aws:SecureTransport": "false"
+
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      DeletionProtectionEnabled: true
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+      # A ceiling, so a bug or a flood can't run up an unbounded bill.
+      OnDemandThroughput:
+        MaxReadRequestUnits: 200
+        MaxWriteRequestUnits: 100
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: !Sub "${AWS::StackName}-people"
+      DeletionProtection: ACTIVE
+      UsernameAttributes: [email]
+      UsernameConfiguration:
+        CaseSensitive: false
+      AutoVerifiedAttributes: [email]
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: !If [InviteOnly, true, false]
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - { Name: verified_email, Priority: 1 }
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 10
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: virasat-backend
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 5
+      TokenValidityUnits:
+        AccessToken: minutes
+
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Virasat AI - web traffic only. Administration is through SSM Session Manager, so no SSH.
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0, Description: "HTTP, redirected to HTTPS" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: HTTPS }
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      Policies:
+        - PolicyName: virasat-backend
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Cookbooks
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:Query
+                  - dynamodb:BatchWriteItem
+                  - dynamodb:ConditionCheckItem
+                Resource: !GetAtt Table.Arn
+              - Sid: MediaObjects
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                  - s3:DeleteObject
+                Resource:
+                  - !Sub "${MediaBucket.Arn}/uploads/*"
+                  - !Sub "${MediaBucket.Arn}/work/*"
+                  - !Sub "${MediaBucket.Arn}/virasat-transcribe/*"
+              # Also needed for S3 to answer 404 rather than 403 when an object doesn't exist, which the app relies on.
+              - Sid: ListMedia
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt MediaBucket.Arn
+              - Sid: ReadCodeToDeploy
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "${MediaBucket.Arn}/deploy/*"
+              - Sid: TranscribeOutputAccessCheck
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub "${MediaBucket.Arn}/.write_access_check_file.temp"
+              - Sid: TranscriptionJobs
+                Effect: Allow
+                Action:
+                  - transcribe:StartTranscriptionJob
+                  - transcribe:GetTranscriptionJob
+                  - transcribe:DeleteTranscriptionJob
+                Resource: !Sub "arn:${AWS::Partition}:transcribe:${AWS::Region}:${AWS::AccountId}:transcription-job/virasat-*"
+              - Sid: InvokeInferenceProfile
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockInferenceProfileId}"
+              - Sid: InvokeModelOnlyThroughThatProfile
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/${BedrockModelId}"
+                Condition:
+                  ArnEquals:
+                    "bedrock:InferenceProfileArn": !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockInferenceProfileId}"
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Role]
+
+  Server:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      LaunchTemplate:
+        LaunchTemplateId: !Ref ServerMetadataOptions
+        Version: !GetAtt ServerMetadataOptions.LatestVersionNumber
+      IamInstanceProfile: !Ref InstanceProfile
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds: [!Ref SecurityGroup]
+      CreditSpecification:
+        CPUCredits: standard # no surprise charges for bursting
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeType: gp3
+            VolumeSize: 30
+            Encrypted: true
+            DeleteOnTermination: true
+      PropagateTagsToVolumeOnCreation: true
+      Tags:
+        - { Key: Name, Value: !Ref "AWS::StackName" }
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker tar
+          systemctl enable --now docker
+          mkdir -p /usr/local/lib/docker/cli-plugins
+          curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-compose \
+            https://github.com/docker/compose/releases/download/v2.40.3/docker-compose-linux-x86_64
+          curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-buildx \
+            https://github.com/docker/buildx/releases/download/v0.29.1/buildx-v0.29.1.linux-amd64
+          chmod +x /usr/local/lib/docker/cli-plugins/docker-compose /usr/local/lib/docker/cli-plugins/docker-buildx
+          # Building the frontend needs more memory than a t3.small has.
+          fallocate -l 3G /swapfile
+          chmod 600 /swapfile
+          mkswap /swapfile
+          swapon /swapfile
+          echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          mkdir -p /opt/virasat
+
+  ServerMetadataOptions:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: required
+          # 2, because the backend reaches the instance role's credentials from inside a container.
+          HttpPutResponseHopLimit: 2
+          HttpEndpoint: enabled
+
+  AddressAssociation:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt Address.AllocationId
+      InstanceId: !Ref Server
+
+  Budget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 50
+          Subscribers:
+            - { SubscriptionType: EMAIL, Address: !Ref AlertEmail }
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+          Subscribers:
+            - { SubscriptionType: EMAIL, Address: !Ref AlertEmail }
+
+Outputs:
+  PublicIp:
+    Description: Point your domain's A record here (not needed with sslip.io)
+    Value: !Ref Address
+  InstanceId:
+    Value: !Ref Server
+  UserPoolId:
+    Value: !Ref UserPool
+  EnvFile:
+    Description: The contents of deploy/.env on the server
+    Value: !Sub
+      - |
+        SITE_ADDRESS=${Domain}
+        PUBLIC_API_URL=https://${Domain}
+        CORS_ORIGINS=https://${Domain}
+        APP_MODE=aws
+        DATABASE_BACKEND=dynamodb
+        STORAGE_BACKEND=s3
+        AUTH_BACKEND=cognito
+        AWS_REGION=${AWS::Region}
+        DYNAMODB_TABLE=${Table}
+        S3_MEDIA_BUCKET=${MediaBucket}
+        COGNITO_USER_POOL_ID=${UserPool}
+        COGNITO_CLIENT_ID=${UserPoolClient}
+        COGNITO_ALLOW_SIGN_UP=${AllowSignUp}
+        BEDROCK_MODEL_ID=${BedrockInferenceProfileId}
+      - Domain: !If
+          - HasDomain
+          - !Ref SiteDomain
+          - !Join ["", [!Join ["-", !Split [".", !Ref Address]], ".sslip.io"]]

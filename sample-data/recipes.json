@@ -1,0 +1,943 @@
+[
+  {
+    "id": "gajar-ka-halwa",
+    "title": "Gajar Ka Halwa",
+    "title_hi": "गाजर का हलवा",
+    "is_demo": true,
+    "cook": {
+      "name": "Savitri Devi",
+      "relation": "Dadi"
+    },
+    "cuisine": "North Indian",
+    "language": "Hinglish",
+    "art": "halwa",
+    "summary": "The slow winter halwa, where the colour of the carrots decides when the milk goes in.",
+    "family_story": "Every December the first red carrots from the mandi meant one thing. Dadi would take the iron kadhai down from the top shelf, and nobody was allowed to hurry her. She never measured anything, and it never once tasted different.",
+    "prep_minutes": 25,
+    "cook_minutes": 75,
+    "servings": null,
+    "ingredients": [
+      {
+        "name": "Red carrots",
+        "name_hi": "गाजर",
+        "quantity": "about 1 kg",
+        "source": "spoken",
+        "requires_confirmation": false
+      },
+      {
+        "name": "Full-fat milk",
+        "name_hi": "दूध",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Ghee",
+        "name_hi": "घी",
+        "quantity": "one heaped small spoonful to start",
+        "source": "inferred",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Sugar",
+        "name_hi": "चीनी",
+        "quantity": "a steel katori, about full",
+        "source": "inferred",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Green cardamom",
+        "name_hi": "इलायची",
+        "quantity": "5 pods",
+        "source": "observed",
+        "requires_confirmation": false
+      },
+      {
+        "name": "Cashews",
+        "name_hi": "काजू",
+        "quantity": "about half a handful",
+        "source": "inferred",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Almonds",
+        "name_hi": "बादाम",
+        "quantity": "about half a handful",
+        "source": "inferred",
+        "requires_confirmation": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "Wash, peel and grate the carrots.",
+        "start_s": 8,
+        "end_s": 34,
+        "spoken": {
+          "hinglish": "Sabse pehle gajar ko kaddukas kar lo.",
+          "hindi": "सबसे पहले गाजर को कद्दूकस कर लो।",
+          "english": "First of all, grate the carrots."
+        },
+        "observed": "Carrots are pushed along the coarse side of a box grater into a steel paraat.",
+        "inferred": "A coarse grate is intended, since only that side of the grater is used.",
+        "checkpoint": "Long, distinct shreds. Not a wet paste.",
+        "tip": null,
+        "timer_minutes": null
+      },
+      {
+        "order": 2,
+        "instruction": "Warm a little ghee in a heavy kadhai.",
+        "start_s": 39,
+        "end_s": 58,
+        "spoken": {
+          "hinglish": "Ab thoda sa ghee daal do.",
+          "hindi": "अब थोड़ा सा घी डाल दो।",
+          "english": "Now add a little ghee."
+        },
+        "observed": "One heaped scoop goes in from a small steel spoon.",
+        "inferred": "One heaped spoonful. The spoon's capacity is not known.",
+        "checkpoint": null,
+        "tip": "Use the heaviest pan you have. A thin one will catch once the milk goes in.",
+        "timer_minutes": null
+      },
+      {
+        "order": 3,
+        "instruction": "Cook the grated carrots in the ghee until they soften and deepen in colour. Only then add the milk.",
+        "start_s": 58,
+        "end_s": 214,
+        "spoken": {
+          "hinglish": "Jab gajar ka rang aisa ho jaye tab doodh daalna.",
+          "hindi": "जब गाजर का रंग ऐसा हो जाए तब दूध डालना।",
+          "english": "Add the milk when the carrots turn this colour."
+        },
+        "observed": "On the word \"aisa\" the cook lifts a ladle of carrots towards the camera. They have gone from bright orange-red to a darker, glossy red.",
+        "inferred": "\"Aisa\" (like this) refers to the colour of the carrots on the ladle.",
+        "checkpoint": "Darker red, glossy, and limp. The raw smell is usually gone by now.",
+        "tip": null,
+        "timer_minutes": 12
+      },
+      {
+        "order": 4,
+        "instruction": "Pour in the milk and simmer on a low flame, stirring from the bottom, until most of it has been absorbed.",
+        "start_s": 214,
+        "end_s": 488,
+        "spoken": {
+          "hinglish": "Andaaz se doodh daalo, aur isko dheemi aanch pe pakne do.",
+          "hindi": "अंदाज़ से दूध डालो, और इसको धीमी आँच पे पकने दो।",
+          "english": "Add milk by feel, and let this cook on a low flame."
+        },
+        "observed": "Milk is poured from a pot until it just covers the carrots. The pot's starting level is never shown.",
+        "inferred": "Enough milk to just cover the carrots. No volume can be estimated from this footage.",
+        "checkpoint": "A spoon dragged through the pan leaves a trail that fills back in slowly.",
+        "tip": "Scrape the cream that collects on the sides back into the halwa.",
+        "timer_minutes": 40
+      },
+      {
+        "order": 5,
+        "instruction": "Stir in the sugar. It will loosen the halwa again, so keep cooking until it thickens.",
+        "start_s": 488,
+        "end_s": 641,
+        "spoken": {
+          "hinglish": "Cheeni bas itni hi, zyada meetha nahi chahiye.",
+          "hindi": "चीनी बस इतनी ही, ज़्यादा मीठा नहीं चाहिए।",
+          "english": "Just this much sugar, we don't want it too sweet."
+        },
+        "observed": "Sugar is tipped in from a steel katori that looks about full.",
+        "inferred": "About one full katori. Katori sizes vary widely between homes.",
+        "checkpoint": "Shine returns and the halwa starts pulling away from the sides.",
+        "tip": null,
+        "timer_minutes": 15
+      },
+      {
+        "order": 6,
+        "instruction": "Add the crushed cardamom, cashews and almonds.",
+        "start_s": 641,
+        "end_s": 702,
+        "spoken": {
+          "hinglish": "Ab ek mutthi kaju aur badam daal do.",
+          "hindi": "अब एक मुट्ठी काजू और बादाम डाल दो।",
+          "english": "Now add a handful of cashews and almonds."
+        },
+        "observed": "A single closed handful of mixed nuts is dropped in, after five cardamom pods are crushed.",
+        "inferred": "\"Ek mutthi\" appears to cover both nuts together, so about half a handful of each.",
+        "checkpoint": null,
+        "tip": null,
+        "timer_minutes": null
+      },
+      {
+        "order": 7,
+        "instruction": "Keep turning the halwa until the ghee glistens at the edges. Serve warm.",
+        "start_s": 702,
+        "end_s": 786,
+        "spoken": {
+          "hinglish": "Jab ghee kinare pe aa jaye, samajh lo ban gaya.",
+          "hindi": "जब घी किनारे पे आ जाए, समझ लो बन गया।",
+          "english": "When the ghee comes to the edges, know that it's done."
+        },
+        "observed": "A thin, shining line of ghee is visible where the halwa meets the kadhai.",
+        "inferred": null,
+        "checkpoint": "Deep red, holds together on a spoon, ghee visible at the edges.",
+        "tip": null,
+        "timer_minutes": 5
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "ghee",
+        "step_order": 2,
+        "ingredient_names": [
+          "Ghee"
+        ],
+        "ingredient": "Ghee",
+        "original_instruction": "Thoda sa ghee daal do",
+        "original_hindi": "थोड़ा सा घी डाल दो",
+        "translation_en": "Add a little ghee",
+        "timestamp": 42,
+        "window_start": 39,
+        "window_end": 46,
+        "estimated_quantity": "One heaped scoop from a small steel spoon",
+        "confidence": "medium",
+        "requires_confirmation": true,
+        "evidence": [
+          "One heaped scoop is added",
+          "A small steel spoon is visible",
+          "No marked measuring vessel is in frame"
+        ],
+        "reasoning_summary": "\"Thoda sa\" turns out to be a single heaped scoop. The spoon is visible but its size is not, so this is not converted into teaspoons.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "thoda sa",
+        "transcript_only": {
+          "understanding": "Some ghee is added, probably not much. \"Thoda sa\" could be anything from a smear to several spoonfuls."
+        },
+        "question": "Is this the spoon Dadi always used for ghee?"
+      },
+      {
+        "id": "colour",
+        "kind": "cue",
+        "phrase": "aisa ho jaye",
+        "step_order": 3,
+        "ingredient_names": [],
+        "ingredient": "Carrot colour",
+        "original_instruction": "Jab gajar ka rang aisa ho jaye tab doodh daalna",
+        "original_hindi": "जब गाजर का रंग ऐसा हो जाए तब दूध डालना",
+        "translation_en": "When the carrots turn this colour, add the milk",
+        "timestamp": 178,
+        "window_start": 172,
+        "window_end": 186,
+        "estimated_quantity": "Darker, glossy red and limp, no longer bright orange",
+        "confidence": "high",
+        "requires_confirmation": true,
+        "evidence": [
+          "A ladle of carrots is lifted towards the camera on the word \"aisa\"",
+          "The carrots have gone from bright orange-red to a darker red",
+          "They look glossy and limp"
+        ],
+        "reasoning_summary": "\"Aisa\" means \"like this\". The cook shows the answer at the moment of saying it, so the video settles what the words cannot. How it looks on screen depends on the kitchen light.",
+        "evidence_frames": [],
+        "transcript_only": {
+          "understanding": "Milk goes in once the carrots become \"like this\". The words never say like what."
+        },
+        "question": "Is this the colour you remember before the milk goes in?"
+      },
+      {
+        "id": "milk",
+        "step_order": 4,
+        "ingredient_names": [
+          "Full-fat milk"
+        ],
+        "ingredient": "Milk",
+        "original_instruction": "Andaaz se doodh daalo",
+        "original_hindi": "अंदाज़ से दूध डालो",
+        "translation_en": "Add milk by feel",
+        "timestamp": 221,
+        "window_start": 214,
+        "window_end": 230,
+        "estimated_quantity": null,
+        "confidence": "low",
+        "requires_confirmation": true,
+        "evidence": [
+          "Milk is poured until it covers the carrots",
+          "The pot's starting level is never shown",
+          "The pan's depth is hidden by the camera angle"
+        ],
+        "reasoning_summary": "There is no reliable reference for volume, so no quantity is given. Ask the family, or pour until the carrots are just covered.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "andaaz se",
+        "transcript_only": {
+          "understanding": "Milk is added \"by feel\". The words give no amount and no way to find one."
+        },
+        "question": "How much milk would your family buy when making this?"
+      },
+      {
+        "id": "sugar",
+        "step_order": 5,
+        "ingredient_names": [
+          "Sugar"
+        ],
+        "ingredient": "Sugar",
+        "original_instruction": "Cheeni bas itni hi",
+        "original_hindi": "चीनी बस इतनी ही",
+        "translation_en": "Just this much sugar",
+        "timestamp": 494,
+        "window_start": 488,
+        "window_end": 501,
+        "estimated_quantity": "One steel katori, about full",
+        "confidence": "medium",
+        "requires_confirmation": true,
+        "evidence": [
+          "\"Itni\" is said while a katori is held up",
+          "The katori looks about full",
+          "Katori capacity is unknown"
+        ],
+        "reasoning_summary": "The word \"itni\" points at the katori in hand. The vessel is identifiable but its size is not.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "itni",
+        "transcript_only": {
+          "understanding": "Some particular amount of sugar is added. \"Itni\" means \"this much\", and the words don't say how much this is."
+        },
+        "question": "Which katori was this, and do you still have it?"
+      },
+      {
+        "id": "nuts",
+        "step_order": 6,
+        "ingredient_names": [
+          "Cashews",
+          "Almonds"
+        ],
+        "ingredient": "Cashews and almonds",
+        "original_instruction": "Ek mutthi kaju aur badam",
+        "original_hindi": "एक मुट्ठी काजू और बादाम",
+        "translation_en": "A handful of cashews and almonds",
+        "timestamp": 653,
+        "window_start": 647,
+        "window_end": 659,
+        "estimated_quantity": "One closed handful, both nuts together",
+        "confidence": "high",
+        "requires_confirmation": true,
+        "evidence": [
+          "Exactly one closed handful is dropped in",
+          "Both nuts are mixed in the same hand",
+          "The split between the two is approximate"
+        ],
+        "reasoning_summary": "Speech and action agree on a single handful containing both nuts. Without the video, this is easily misread as a handful of each.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "ek mutthi",
+        "transcript_only": {
+          "understanding": "A handful of cashews and almonds. It is unclear whether that is one handful together or a handful of each."
+        },
+        "question": "Was it one handful of both together?"
+      }
+    ]
+  },
+  {
+    "id": "sarson-ka-saag",
+    "title": "Sarson Ka Saag",
+    "title_hi": "सरसों का साग",
+    "is_demo": true,
+    "cook": {
+      "name": "Gurmeet Kaur",
+      "relation": "Nani"
+    },
+    "cuisine": "Punjabi",
+    "language": "Hinglish",
+    "art": "saag",
+    "summary": "Mustard greens cooked down for an afternoon and finished with a slow tadka.",
+    "family_story": "Nani said saag made in a hurry tastes of the hurry. She started it after breakfast so it would be ready when the cousins came in from the cold.",
+    "prep_minutes": 40,
+    "cook_minutes": 120,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Mustard greens",
+        "name_hi": "सरसों",
+        "quantity": "2 large bunches",
+        "source": "observed",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Spinach",
+        "name_hi": "पालक",
+        "quantity": "1 bunch",
+        "source": "spoken",
+        "requires_confirmation": false
+      },
+      {
+        "name": "Makki atta",
+        "name_hi": "मक्की का आटा",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Ghee",
+        "name_hi": "घी",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "Simmer the washed, chopped greens until completely soft.",
+        "start_s": 15,
+        "end_s": 310,
+        "spoken": {
+          "hinglish": "Saag ko tab tak pakao jab tak dandi gal na jaye.",
+          "hindi": "साग को तब तक पकाओ जब तक डंडी गल न जाए।",
+          "english": "Cook the greens until even the stems break down."
+        },
+        "observed": "A stem is pressed between thumb and finger and gives way.",
+        "inferred": null,
+        "checkpoint": "A stem crushes between your fingers with no resistance.",
+        "tip": null,
+        "timer_minutes": 90
+      },
+      {
+        "order": 2,
+        "instruction": "Mash, then thicken with a little makki atta.",
+        "start_s": 310,
+        "end_s": 468,
+        "spoken": {
+          "hinglish": "Thoda makki ka atta daal ke ghotte raho.",
+          "hindi": "थोड़ा मक्की का आटा डाल के घोटते रहो।",
+          "english": "Add a little maize flour and keep mashing."
+        },
+        "observed": "Flour is sprinkled by hand in several passes.",
+        "inferred": "Added gradually, to reach a texture and not a measure.",
+        "checkpoint": "Thick enough to mound on a spoon.",
+        "tip": null,
+        "timer_minutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "Pour a garlic and ghee tadka over the saag.",
+        "start_s": 468,
+        "end_s": 590,
+        "spoken": {
+          "hinglish": "Upar se ghee ka tadka, dil khol ke.",
+          "hindi": "ऊपर से घी का तड़का, दिल खोल के।",
+          "english": "A ghee tadka on top, and be generous."
+        },
+        "observed": "Sizzling ghee with garlic is poured from a small pan.",
+        "inferred": null,
+        "checkpoint": "Garlic is golden, not brown.",
+        "tip": null,
+        "timer_minutes": null
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "atta",
+        "step_order": 2,
+        "ingredient_names": [
+          "Makki atta"
+        ],
+        "ingredient": "Makki atta",
+        "original_instruction": "Thoda makki ka atta daal ke ghotte raho",
+        "original_hindi": "थोड़ा मक्की का आटा डाल के घोटते रहो",
+        "translation_en": "Add a little maize flour and keep mashing",
+        "timestamp": 326,
+        "window_start": 318,
+        "window_end": 340,
+        "estimated_quantity": null,
+        "confidence": "low",
+        "requires_confirmation": true,
+        "evidence": [
+          "Flour is added by hand in several passes",
+          "The amount in each pass is not visible"
+        ],
+        "reasoning_summary": "The cook stops when the texture looks right. There is no basis for a number.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "thoda",
+        "transcript_only": {
+          "understanding": "A little maize flour goes in while mashing. The words give no amount."
+        },
+        "question": "How thick should the saag be when you stop adding flour?"
+      }
+    ]
+  },
+  {
+    "id": "makki-ki-roti",
+    "title": "Makki Ki Roti",
+    "title_hi": "मक्की की रोटी",
+    "is_demo": true,
+    "cook": {
+      "name": "Gurmeet Kaur",
+      "relation": "Nani"
+    },
+    "cuisine": "Punjabi",
+    "language": "Hinglish",
+    "art": "roti",
+    "summary": "Maize flatbread patted out by hand, made to go with her saag.",
+    "family_story": "She never owned a rolling pin she trusted for this. Makki atta, she said, listens only to palms.",
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "servings": null,
+    "ingredients": [
+      {
+        "name": "Makki atta",
+        "name_hi": "मक्की का आटा",
+        "quantity": "about 2 katoris",
+        "source": "inferred",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Warm water",
+        "name_hi": "गुनगुना पानी",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Salt",
+        "name_hi": "नमक",
+        "quantity": "a pinch",
+        "source": "spoken",
+        "requires_confirmation": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "Knead the flour with warm water into a soft dough.",
+        "start_s": 10,
+        "end_s": 148,
+        "spoken": {
+          "hinglish": "Paani dheere dheere, atta naram hona chahiye.",
+          "hindi": "पानी धीरे धीरे, आटा नरम होना चाहिए।",
+          "english": "Water little by little, the dough should be soft."
+        },
+        "observed": "Water is added from a lota in four or five small pours.",
+        "inferred": null,
+        "checkpoint": "The dough can be pressed flat without deep cracks at the edges.",
+        "tip": "Work one ball at a time. Makki dough dries quickly.",
+        "timer_minutes": null
+      },
+      {
+        "order": 2,
+        "instruction": "Pat into a thick round and cook on a hot tawa, turning once.",
+        "start_s": 148,
+        "end_s": 392,
+        "spoken": {
+          "hinglish": "Jab neeche chitti pad jaye tab palat do.",
+          "hindi": "जब नीचे चित्ती पड़ जाए तब पलट दो।",
+          "english": "Flip it when spots appear underneath."
+        },
+        "observed": "The roti is lifted to show scattered brown spots on the underside.",
+        "inferred": null,
+        "checkpoint": "Scattered brown spots, edges beginning to dry.",
+        "tip": null,
+        "timer_minutes": 3
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "water",
+        "step_order": 1,
+        "ingredient_names": [
+          "Warm water"
+        ],
+        "ingredient": "Warm water",
+        "original_instruction": "Paani dheere dheere",
+        "original_hindi": "पानी धीरे धीरे",
+        "translation_en": "Water, little by little",
+        "timestamp": 41,
+        "window_start": 32,
+        "window_end": 66,
+        "estimated_quantity": null,
+        "confidence": "low",
+        "requires_confirmation": true,
+        "evidence": [
+          "Four or five small pours from a lota",
+          "The volume of each pour is unknown"
+        ],
+        "reasoning_summary": "Water depends on the flour and is added to texture. No quantity is estimated.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "dheere dheere",
+        "transcript_only": {
+          "understanding": "Water is added gradually. The words describe the pace and not the amount."
+        },
+        "question": "How should the dough feel when there is enough water?"
+      }
+    ]
+  },
+  {
+    "id": "moong-dal-halwa",
+    "title": "Moong Dal Halwa",
+    "title_hi": "मूँग दाल हलवा",
+    "is_demo": true,
+    "cook": {
+      "name": "Savitri Devi",
+      "relation": "Dadi"
+    },
+    "cuisine": "Rajasthani",
+    "language": "Hindi",
+    "art": "moong",
+    "summary": "A wedding-season halwa that is mostly patience and a tired stirring arm.",
+    "family_story": "Dadi made this for every wedding in the family, the night before, while the women sang. Whoever stirred longest got the first bowl.",
+    "prep_minutes": 240,
+    "cook_minutes": 90,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Split moong dal",
+        "name_hi": "मूँग दाल",
+        "quantity": "2 cups",
+        "source": "spoken",
+        "requires_confirmation": false
+      },
+      {
+        "name": "Ghee",
+        "name_hi": "घी",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Sugar",
+        "name_hi": "चीनी",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Saffron",
+        "name_hi": "केसर",
+        "quantity": "a pinch",
+        "source": "observed",
+        "requires_confirmation": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "Soak the dal, then grind it coarsely.",
+        "start_s": 6,
+        "end_s": 120,
+        "spoken": {
+          "hinglish": "Dal daradari peesni hai, bilkul barik nahi.",
+          "hindi": "दाल दरदरी पीसनी है, बिल्कुल बारीक नहीं।",
+          "english": "Grind the dal coarse, not fine at all."
+        },
+        "observed": "A pinch of the ground dal is rubbed between fingers to show its grain.",
+        "inferred": null,
+        "checkpoint": "Grainy, like wet semolina.",
+        "tip": null,
+        "timer_minutes": null
+      },
+      {
+        "order": 2,
+        "instruction": "Roast the dal in ghee on a low flame until golden and fragrant.",
+        "start_s": 120,
+        "end_s": 560,
+        "spoken": {
+          "hinglish": "Tab tak bhuno jab tak rang badal na jaye.",
+          "hindi": "तब तक भूनो जब तक रंग बदल न जाए।",
+          "english": "Roast until the colour changes."
+        },
+        "observed": "The mixture moves from pale yellow to a deep gold and becomes crumbly.",
+        "inferred": "The target colour is the deep gold shown when stirring stops.",
+        "checkpoint": "Deep golden, sandy, ghee beginning to separate.",
+        "tip": "Do not raise the flame to save time.",
+        "timer_minutes": 45
+      },
+      {
+        "order": 3,
+        "instruction": "Add the syrup and saffron, and stir until it comes together.",
+        "start_s": 560,
+        "end_s": 734,
+        "spoken": {
+          "hinglish": "Chashni andaaz se, phir chalate raho.",
+          "hindi": "चाशनी अंदाज़ से, फिर चलाते रहो।",
+          "english": "Syrup by feel, then keep stirring."
+        },
+        "observed": "Syrup is poured in two additions from a covered pan.",
+        "inferred": null,
+        "checkpoint": "Glossy, and leaves the sides of the pan cleanly.",
+        "tip": null,
+        "timer_minutes": 20
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "syrup",
+        "step_order": 3,
+        "ingredient_names": [
+          "Sugar"
+        ],
+        "ingredient": "Sugar syrup",
+        "original_instruction": "Chashni andaaz se",
+        "original_hindi": "चाशनी अंदाज़ से",
+        "translation_en": "Syrup by feel",
+        "timestamp": 571,
+        "window_start": 560,
+        "window_end": 596,
+        "estimated_quantity": null,
+        "confidence": "low",
+        "requires_confirmation": true,
+        "evidence": [
+          "Poured in two additions",
+          "The pan's contents are hidden before pouring"
+        ],
+        "reasoning_summary": "Neither the sugar nor the water in the syrup is shown being measured.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "andaaz se",
+        "transcript_only": {
+          "understanding": "Syrup is added by feel. Neither the sugar nor the water is stated."
+        },
+        "question": "How sweet did your family make this?"
+      }
+    ]
+  },
+  {
+    "id": "gond-ke-laddu",
+    "title": "Gond Ke Laddu",
+    "title_hi": "गोंद के लड्डू",
+    "is_demo": true,
+    "cook": {
+      "name": "Kamla Sharma",
+      "relation": "Badi Ma"
+    },
+    "cuisine": "Rajasthani",
+    "language": "Hindi",
+    "art": "laddu",
+    "summary": "Winter laddus of edible gum, wheat flour and ghee, shaped while still warm.",
+    "family_story": "A steel dabba of these would arrive at the hostel every January, wrapped in newspaper, with a note that said only: eat one a day.",
+    "prep_minutes": 20,
+    "cook_minutes": 50,
+    "servings": null,
+    "ingredients": [
+      {
+        "name": "Edible gum (gond)",
+        "name_hi": "गोंद",
+        "quantity": "1 small katori",
+        "source": "observed",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Wheat flour",
+        "name_hi": "आटा",
+        "quantity": "half a kilo",
+        "source": "spoken",
+        "requires_confirmation": false
+      },
+      {
+        "name": "Ghee",
+        "name_hi": "घी",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Powdered sugar",
+        "name_hi": "बूरा",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "Fry the gond in ghee, a little at a time, until it puffs.",
+        "start_s": 12,
+        "end_s": 205,
+        "spoken": {
+          "hinglish": "Gond phool ke makhane jaisa ho jaye.",
+          "hindi": "गोंद फूल के मखाने जैसा हो जाए।",
+          "english": "The gond should puff up like makhana."
+        },
+        "observed": "Amber crystals swell to several times their size and turn pale.",
+        "inferred": null,
+        "checkpoint": "Puffed, pale, and crisp right through.",
+        "tip": null,
+        "timer_minutes": null
+      },
+      {
+        "order": 2,
+        "instruction": "Roast the flour in ghee until it smells nutty.",
+        "start_s": 205,
+        "end_s": 540,
+        "spoken": {
+          "hinglish": "Bas itna hi ghee ki atta geeli ret jaisa lage.",
+          "hindi": "बस इतना ही घी कि आटा गीली रेत जैसा लगे।",
+          "english": "Just enough ghee that the flour feels like wet sand."
+        },
+        "observed": "Ghee is added in three ladles until the flour clumps loosely.",
+        "inferred": "Ghee is judged by texture. Ladle size is unknown.",
+        "checkpoint": "Wet-sand texture, light brown.",
+        "tip": null,
+        "timer_minutes": 25
+      },
+      {
+        "order": 3,
+        "instruction": "Mix everything and shape into laddus while warm.",
+        "start_s": 540,
+        "end_s": 688,
+        "spoken": {
+          "hinglish": "Garam garam mein baandh lo, warna bikhar jayenge.",
+          "hindi": "गरम गरम में बाँध लो, वरना बिखर जाएंगे।",
+          "english": "Shape them while warm or they'll fall apart."
+        },
+        "observed": "A portion is pressed firmly between both palms and rolled.",
+        "inferred": null,
+        "checkpoint": "Holds its shape when set down.",
+        "tip": "Let the mix cool just enough to handle safely.",
+        "timer_minutes": null
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "laddu-ghee",
+        "step_order": 2,
+        "ingredient_names": [
+          "Ghee"
+        ],
+        "ingredient": "Ghee",
+        "original_instruction": "Bas itna hi ghee",
+        "original_hindi": "बस इतना ही घी",
+        "translation_en": "Just this much ghee",
+        "timestamp": 231,
+        "window_start": 220,
+        "window_end": 268,
+        "estimated_quantity": "Three ladles",
+        "confidence": "medium",
+        "requires_confirmation": true,
+        "evidence": [
+          "Three ladles are added",
+          "Ladle capacity is unknown",
+          "The stopping cue is texture"
+        ],
+        "reasoning_summary": "The number of ladles can be counted, but not converted into a volume.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "itna",
+        "transcript_only": {
+          "understanding": "\"Just this much\" ghee, enough that the flour looks like wet sand. The words don't say how much that takes."
+        },
+        "question": "Which ladle is used for the laddus at home?"
+      }
+    ]
+  },
+  {
+    "id": "masala-chai",
+    "title": "Masala Chai",
+    "title_hi": "मसाला चाय",
+    "is_demo": true,
+    "cook": {
+      "name": "Ramesh Sharma",
+      "relation": "Nana"
+    },
+    "cuisine": "North Indian",
+    "language": "Hinglish",
+    "art": "chai",
+    "summary": "Ginger-heavy tea, brought up to the boil three times and not one time fewer.",
+    "family_story": "Nana made the first chai of the day for everyone, in order of who woke up. He knew how each person took theirs for forty years.",
+    "prep_minutes": 5,
+    "cook_minutes": 12,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Water and milk",
+        "name_hi": "पानी और दूध",
+        "quantity": "2 cups each",
+        "source": "spoken",
+        "requires_confirmation": false
+      },
+      {
+        "name": "Fresh ginger",
+        "name_hi": "अदरक",
+        "quantity": "a thumb-sized piece",
+        "source": "observed",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Tea leaves",
+        "name_hi": "चाय पत्ती",
+        "quantity": "about four level spoonfuls",
+        "source": "inferred",
+        "requires_confirmation": true
+      },
+      {
+        "name": "Sugar",
+        "name_hi": "चीनी",
+        "quantity": null,
+        "source": "unknown",
+        "requires_confirmation": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "Boil the water with crushed ginger.",
+        "start_s": 4,
+        "end_s": 96,
+        "spoken": {
+          "hinglish": "Adrak koot ke daalo, kaat ke nahi.",
+          "hindi": "अदरक कूट के डालो, काट के नहीं।",
+          "english": "Crush the ginger, don't chop it."
+        },
+        "observed": "Ginger is crushed in a brass mortar.",
+        "inferred": null,
+        "checkpoint": "Water has turned faintly yellow.",
+        "tip": null,
+        "timer_minutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "Add tea leaves, sugar and milk, and let it rise three times.",
+        "start_s": 96,
+        "end_s": 318,
+        "spoken": {
+          "hinglish": "Teen ubaal aane do, tab chai banti hai.",
+          "hindi": "तीन उबाल आने दो, तब चाय बनती है।",
+          "english": "Let it come to the boil three times. That's when it becomes chai."
+        },
+        "observed": "The pan is lifted off the flame each time the tea rises to the rim.",
+        "inferred": null,
+        "checkpoint": "Deep caramel colour after the third rise.",
+        "tip": "Stay with the pan. It goes over in seconds.",
+        "timer_minutes": 6
+      }
+    ],
+    "interpretations": [
+      {
+        "id": "patti",
+        "step_order": 2,
+        "ingredient_names": [
+          "Tea leaves"
+        ],
+        "ingredient": "Tea leaves",
+        "original_instruction": "Patti andaaz se",
+        "original_hindi": "पत्ती अंदाज़ से",
+        "translation_en": "Tea leaves by feel",
+        "timestamp": 109,
+        "window_start": 100,
+        "window_end": 118,
+        "estimated_quantity": "Four level spoonfuls",
+        "confidence": "medium",
+        "requires_confirmation": true,
+        "evidence": [
+          "Four level spoonfuls are counted",
+          "The same small spoon is used each time"
+        ],
+        "reasoning_summary": "The spoonfuls can be counted on screen. The size of the spoon cannot, so they are not converted into teaspoons.",
+        "evidence_frames": [],
+        "kind": "quantity",
+        "phrase": "andaaz se",
+        "transcript_only": {
+          "understanding": "Tea leaves are added by feel. The words give no amount."
+        },
+        "question": "Does four level spoonfuls of this size make chai the way Nana liked it?"
+      }
+    ]
+  }
+]
